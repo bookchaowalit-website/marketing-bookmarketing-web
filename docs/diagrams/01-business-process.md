@@ -9,16 +9,19 @@ Last reviewed: 2026-11-28 · commit `6d20404`
 ```mermaid
 flowchart TD
   PUSH["push or PR to main"] --> CI["GitHub Actions: shared ci-node + shared security scan"]
-  PUSH --> VERCEL["Vercel Git deploy to marketing.bookchaowalit.com (per PRODUCT.md)"]
+  MAIN["push to main"] --> VERCEL["Vercel Git deploy to marketing.bookchaowalit.com (per PRODUCT.md 2026-10-23; not gated by CI in .github/workflows; current production state [ต้องยืนยัน])"]
   VERCEL --> PAGE["GET / : first campaign file, progress = {}"]
   PAGE --> PICK["visitor picks a campaign file in the sidebar"]
   PICK --> MOVES["3 moves: anchor, depth, return, each with task and handoff proof"]
   MOVES --> LOG["tick a move or Log next move: logMove, firstOpen picks the next open one"]
+  MOVES --> UNLOG["untick a logged move: unlogMove, other moves untouched"]
+  UNLOG --> PROG
   LOG --> PROG["progress bar and status pills: Logged, Next up, To do"]
   PROG --> LOST["state is React state only: reload loses it"]
   PROG --> RESET["Reset file: resetProgress, Undo toast opens"]
-  RESET --> UNDO{"Undo within 6 s? (timer pauses while toast has focus)"}
-  UNDO -->|yes| RESTORE["restore merges the cleared moves back"]
+  RESET -->|"reset another file while toast is open: joins the same batch, 6 s restarts"| RESET
+  RESET --> UNDO{"Undo within 6 s? (timer is cancelled while toast has focus, then restarts at a full 6 s when focus leaves)"}
+  UNDO -->|yes| RESTORE["one Undo restores the cleared moves of every file in the batch, plus moves logged since"]
   UNDO -->|no| GONE["toast closes, moves stay cleared"]
   RESTORE --> PROG
   PAGE -.->|"runtime error, only if NEXT_PUBLIC_SENTRY_DSN set"| SENTRY["Sentry, errors only, scrubEvent strips request, user, query strings"]
