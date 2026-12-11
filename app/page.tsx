@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppFoot, AppTop, ListButton, Pill, type Tone } from "@/components/app-shell";
-import { CAMPAIGNS, findCampaign, firstOpen, logMove, resetProgress, unlogMove, type Progress } from "@/lib/bookmarketing";
+import { CAMPAIGNS, findCampaign, firstOpen, logMove, resetProgress, unlogMove, type Campaign, type Progress } from "@/lib/bookmarketing";
 
 // Every reset inside the Undo window joins one batch: one Undo puts back the moves of each file it cleared.
 type Reset = { campaignId: string; done: number[] };
@@ -93,6 +93,15 @@ export default function Home() {
     closeToast();
   }
 
+  // One line per campaign file for the overview: where it stands and what comes next.
+  const fileState = (item: Campaign): { tone: Tone; label: string; logged: number; nextName: string | null } => {
+    const logged = (progress[item.id] ?? []).length;
+    const open = firstOpen(progress, item);
+    const nextName = open < 0 ? null : item.channels[open].name;
+    if (open < 0) return { tone: "green", label: "All logged", logged, nextName };
+    return logged === 0 ? { tone: "grey", label: "Not started", logged, nextName } : { tone: "amber", label: "In progress", logged, nextName };
+  };
+
   const status = (index: number): { tone: Tone; label: string } =>
     done.includes(index) ? { tone: "green", label: "Logged" } : index === next ? { tone: "amber", label: "Next up" } : { tone: "grey", label: "To do" };
 
@@ -113,6 +122,24 @@ export default function Home() {
 
         <main id="main" className="as-main">
           <p className="bm-intro">Walk through how one idea goes out across three channels, one step at a time: pick a sample campaign and tick off each move.</p>
+          <section className="bm-overview" aria-labelledby="overview-heading">
+            <h2 id="overview-heading">All campaigns</h2>
+            <ul>
+              {CAMPAIGNS.map((item) => {
+                const state = fileState(item);
+                return (
+                  <li key={item.id}>
+                    <button type="button" aria-current={item.id === campaign.id ? "true" : undefined} onClick={() => setCampaignId(item.id)}>
+                      <span className="bm-overview-top"><strong>{item.title}</strong><Pill tone={state.tone}>{state.label}</Pill></span>
+                      <span>{state.logged} of {item.channels.length} moves logged</span>
+                      <span>{state.nextName ? <>Next: {state.nextName}</> : "Every move logged"}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
           <div className="as-head">
             <div>
               <h1>{campaign.title}</h1>

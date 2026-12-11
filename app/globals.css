@@ -33,3 +33,18 @@ html, body { margin: 0; background: var(--as-bg); }
 .as-check input { opacity: 1; clip-path: inset(50%); }
 /* The way back on the not-found page is a 44px touch target. */
 .bm-back { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Overview of every campaign file above the open one: status, moves logged and the next move. A card opens its file. */
+.bm-overview { margin: 0 0 20px; }
+.bm-overview h2 { margin: 0 0 8px 4px; color: var(--as-muted); font-size: 13px; font-weight: 600; }
+.bm-overview ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bm-overview button { display: grid; gap: 4px; width: 100%; height: 100%; min-height: 44px; padding: 12px 14px; border: 1px solid var(--as-line); border-radius: 14px; background: var(--as-surface); color: var(--as-muted); font-size: 14px; line-height: 1.4; text-align: left; cursor: pointer; }
+.bm-overview button:hover { background: var(--as-hover); }
+/* The open file gets a 2px --as-fg edge (well over 3:1), not colour alone. */
+.bm-overview button[aria-current="true"] { border-color: var(--as-fg); box-shadow: inset 0 0 0 1px var(--as-fg); }
+.bm-overview-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.bm-overview-top strong { color: var(--as-fg); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+/* Phones: the overview cards already list every file, so the sidebar chip row would repeat them. */
+@media (max-width: 760px) {
+  .as-side { display: none; }
+}
