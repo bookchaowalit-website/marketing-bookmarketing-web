@@ -59,6 +59,28 @@ describe("logging moves", () => {
   });
 });
 
+describe("campaign overview", () => {
+  const cards = () => [...host.querySelectorAll<HTMLButtonElement>(".bm-overview button")];
+
+  it("lists every campaign with its status, moves logged and next move, and opens one on click", () => {
+    expect(cards().map((card) => card.querySelector("strong")!.textContent)).toEqual(["Field Notes for a Solo Empire", "Quiet Tools", "The Maker Log"]);
+    expect(cards()[0].getAttribute("aria-current")).toBe("true");
+    expect(cards()[1].textContent).toBe("Quiet ToolsNot started0 of 3 moves loggedNext: Positioning");
+    press(button("Log next move"));
+    expect(cards()[0].textContent).toContain("In progress");
+    expect(cards()[0].textContent).toContain("1 of 3 moves logged");
+    expect(cards()[0].textContent).toContain("Next: Essay");
+    press(button("Log next move"));
+    press(button("Log next move"));
+    expect(cards()[0].textContent).toContain("All logged");
+    expect(cards()[0].textContent).toContain("Every move logged");
+    press(cards()[2]);
+    expect($("h1")!.textContent).toBe("The Maker Log");
+    expect(cards()[2].getAttribute("aria-current")).toBe("true");
+    expect(cards()[0].hasAttribute("aria-current")).toBe(false);
+  });
+});
+
 describe("reset", () => {
   it("is disabled with nothing logged, offers Undo, and the toast closes on its own and on Escape", () => {
     vi.useFakeTimers();
