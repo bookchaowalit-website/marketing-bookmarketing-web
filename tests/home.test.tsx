@@ -24,6 +24,19 @@ describe("home page on the App shell", () => {
     expect(html.match(/class="as-button"/g)).toHaveLength(1);
     expect(html).toContain('href="https://bookchaowalit.com/"');
   });
+
+  it("says what the tool is for before the campaign title", () => {
+    const intro = '<p class="bm-intro">Walk through how one idea goes out across three channels, one step at a time: pick a sample campaign and tick off each move.</p>';
+    expect(html).toContain(intro);
+    expect(html.indexOf(intro)).toBeLessThan(html.indexOf("<h1>"));
+  });
+
+  it("keeps Reset file in the progress card, not next to Log next move", () => {
+    const tools = html.match(/<div class="as-tools">.*?<\/div>/)![0];
+    expect(tools).toContain("Log next move");
+    expect(tools).not.toContain("Reset file");
+    expect(html).toMatch(/<div class="as-progress-card">(?:(?!<ol).)*Reset file<\/button>/);
+  });
 });
 
 describe("robots and sitemap", () => {
