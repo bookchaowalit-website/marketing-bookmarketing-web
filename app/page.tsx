@@ -23,11 +23,27 @@ export default function Home() {
   const resetRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLButtonElement>(null);
   const focusAfterClose = useRef(false);
+  // On phones the campaign files are a sideways-scrolling row: fade the edge that has more files past it.
+  const stripRef = useRef<HTMLUListElement>(null);
+  const [more, setMore] = useState({ start: false, end: false });
   const campaign = findCampaign(campaignId);
   const done = progress[campaign.id] ?? [];
   const total = campaign.channels.length;
   const next = firstOpen(progress, campaign);
 
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const measure = () => {
+      const start = strip.scrollLeft > 1;
+      const end = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1;
+      setMore((current) => (current.start === start && current.end === end ? current : { start, end }));
+    };
+    measure();
+    strip.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => { strip.removeEventListener("scroll", measure); window.removeEventListener("resize", measure); };
+  }, [progress]);
   useEffect(() => { if (undo?.viaKeyboard) undoRef.current?.focus(); }, [undo]);
   // When the toast closes after Undo or Escape, focus goes to Reset file once it is enabled again (after Undo),
   // else to the Log next move button, else the first checkbox.
@@ -104,7 +120,7 @@ export default function Home() {
       <div className="as-body">
         <aside className="as-side" aria-label="Campaign files">
           <h2>Campaigns · moves logged</h2>
-          <ul className="as-lists">
+          <ul ref={stripRef} className="as-lists" data-more-start={more.start ? "true" : undefined} data-more-end={more.end ? "true" : undefined}>
             {CAMPAIGNS.map((item) => (
               <ListButton key={item.id} label={item.title} count={(progress[item.id] ?? []).length} current={item.id === campaign.id} onSelect={() => setCampaignId(item.id)} />
             ))}
@@ -112,13 +128,13 @@ export default function Home() {
         </aside>
 
         <main id="main" className="as-main">
+          <p className="bm-intro">Walk through how one idea goes out across three channels, one step at a time: pick a sample campaign and tick off each move.</p>
           <div className="as-head">
             <div>
               <h1>{campaign.title}</h1>
               <p>For {campaign.audience}</p>
             </div>
             <div className="as-tools">
-              <button ref={resetRef} type="button" className="as-plain as-danger" onClick={(event) => reset(event.detail === 0)} disabled={done.length === 0}>Reset file</button>
               <button ref={logRef} type="button" className="as-button" onClick={logNext} disabled={next < 0}>{next < 0 ? "All moves logged" : "Log next move"}</button>
             </div>
           </div>
@@ -127,6 +143,8 @@ export default function Home() {
 
           <div className="as-progress-card">
             <div className="as-progress-text"><strong>{done.length} of {total}</strong><span>moves logged in this file</span></div>
+            {/* Kept away from Log next move so it is not hit by mistake; a reset can be undone for a few seconds. */}
+            <button ref={resetRef} type="button" className="as-plain as-danger" onClick={(event) => reset(event.detail === 0)} disabled={done.length === 0}>Reset file</button>
             <div className="as-progress" role="progressbar" aria-label="Moves logged" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done.length}><span style={{ width: `${(done.length / total) * 100}%` }} /></div>
           </div>
 

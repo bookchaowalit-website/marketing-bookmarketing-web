@@ -18,3 +18,14 @@ html, body { margin: 0; background: var(--as-bg); }
 .bm-rule h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
 .bm-rule p { margin: 0; color: var(--as-muted); font-size: 15px; line-height: 1.6; }
 .as-tools .as-plain:disabled { opacity: .4; cursor: not-allowed; }
+/* What the tool is for, in one line above the campaign title. */
+.bm-intro { margin: 0 0 16px; color: var(--as-muted); font-size: 16px; line-height: 1.5; }
+/* Reset file sits in the progress card, away from the one filled button. */
+.as-progress-card .as-plain { justify-self: end; }
+.as-progress-card .as-plain:disabled { opacity: .4; cursor: not-allowed; }
+/* Phones: the campaign row scrolls sideways; fade the edge that has more files past it (set from page.tsx). */
+@media (max-width: 760px) {
+  .as-lists { --bm-fade-start: #000; --bm-fade-end: #000; -webkit-mask-image: linear-gradient(to right, var(--bm-fade-start), #000 40px, #000 calc(100% - 40px), var(--bm-fade-end)); mask-image: linear-gradient(to right, var(--bm-fade-start), #000 40px, #000 calc(100% - 40px), var(--bm-fade-end)); }
+  .as-lists[data-more-start="true"] { --bm-fade-start: transparent; }
+  .as-lists[data-more-end="true"] { --bm-fade-end: transparent; }
+}

@@ -59,6 +59,32 @@ describe("logging moves", () => {
   });
 });
 
+describe("campaign row on phones", () => {
+  it("marks the edges that have more files past them as the row scrolls", () => {
+    const strip = $(".as-lists")!;
+    let left = 0;
+    Object.defineProperty(strip, "scrollWidth", { configurable: true, get: () => 600 });
+    Object.defineProperty(strip, "clientWidth", { configurable: true, get: () => 320 });
+    Object.defineProperty(strip, "scrollLeft", { configurable: true, get: () => left });
+    const scrollTo = (x: number) => { left = x; act(() => { strip.dispatchEvent(new Event("scroll")); }); };
+    scrollTo(0);
+    expect(strip.dataset.moreStart).toBeUndefined();
+    expect(strip.dataset.moreEnd).toBe("true");
+    scrollTo(140);
+    expect(strip.dataset.moreStart).toBe("true");
+    expect(strip.dataset.moreEnd).toBe("true");
+    scrollTo(280);
+    expect(strip.dataset.moreStart).toBe("true");
+    expect(strip.dataset.moreEnd).toBeUndefined();
+  });
+
+  it("shows no fade when every file fits", () => {
+    const strip = $(".as-lists")!;
+    expect(strip.dataset.moreStart).toBeUndefined();
+    expect(strip.dataset.moreEnd).toBeUndefined();
+  });
+});
+
 describe("reset", () => {
   it("is disabled with nothing logged, offers Undo, and the toast closes on its own and on Escape", () => {
     vi.useFakeTimers();

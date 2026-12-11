@@ -15,8 +15,10 @@ via `next/font`, with Thai system fonts (Noto Sans Thai, Leelawadee UI, Thonburi
 generic fallback.
 
 - Sidebar: the three campaign files with the number of moves logged; on phones a scrollable row of
-  pills replaces the old hidden nav.
-- Head: campaign title and audience, Log next move (the one filled button) and Reset file (with Undo).
+  pills replaces the old hidden nav; its edges fade where more files sit past them.
+- Intro line above the title: one sentence on what the tool is for.
+- Head: campaign title and audience, Log next move (the one filled button). Reset file (with Undo)
+  sits in the progress card, away from it.
 - The hook, a progress card (role="progressbar"), then the moves as rows with a round check (44px),
   and a status pill in words: Logged, Next up, To do — never colour alone. Results are announced
   in a polite live region.
