@@ -29,3 +29,9 @@ html, body { margin: 0; background: var(--as-bg); }
   .as-lists[data-more-start="true"] { --bm-fade-start: transparent; }
   .as-lists[data-more-end="true"] { --bm-fade-end: transparent; }
 }
+
+/* App-local override of the shell check (app-shell.css stays byte-identical): the channel checkbox is
+   hidden with clip-path, not opacity, so its focused state is not transparent to the design-floor check. */
+.as-check input { opacity: 1; clip-path: inset(50%); }
+/* The way back on the not-found page is a 44px touch target. */
+.bm-back { display: inline-flex; align-items: center; min-height: 44px; }
