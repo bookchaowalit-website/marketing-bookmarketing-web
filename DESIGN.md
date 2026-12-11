@@ -1,5 +1,35 @@
 # BookMarketing — design direction
 
+## Identity (2026-12-11): the campaign poster
+
+**One line:** each campaign file is a poster pasted on a grey wall: black and hot orange, condensed poster
+type, the hook set as the campaign's headline.
+
+- **Fonts** (`next/font`, variables on `<html>`): Anton (one weight, no faux bold) for the brand, the campaign
+  title, the posters, the hook, the move count and the working-rule title; Barlow 400–700 for everything you
+  read. Thai system fonts (Noto Sans Thai, Leelawadee UI, Thonburi) stay in both stacks before the generic
+  fallback. No Geist.
+- **Palette, light** (shell tokens re-set at the end of `app/globals.css`): grey wall `#e8e8e8` with a faint
+  halftone dot screen, sheets `#ffffff`, text `#111111` (15.4:1 / 18.9:1), muted `#4a4a4a` (7.2:1 / 8.9:1, 6.6:1
+  on the selected tint), burnt-orange text `#b33a0b` (4.9:1 / 6.0:1), field edges `#6b6b6b` (4.4:1 on the wall),
+  focus ring black. Hot orange `#ff5a1f` is never text on the light wall (2.6:1): the filled button carries black
+  text (6.1:1) and a black 2px edge.
+- **Palette, dark.** Wall `#0b0b0b`, sheets `#181818`, text `#f4f4f4` (17.9:1 / 16.1:1), muted `#b5b5b5`
+  (9.6:1 / 8.7:1), orange text and focus ring `#ff7a45` (7.6:1 / 6.9:1), field edges `#8a8a8a` (5.1:1).
+- **Posters** (both themes): black sheet, white title 18.9:1, grey lines 11.4:1, orange marks 6.1:1. The top bar is
+  a black poster header with an orange rule in both themes (orange link 7.3:1 on it).
+- **Signature: campaign cards as posters.** The three overview cards are black posters with a 10px orange top
+  band, the file's mark (FN, QT, ML, from the data; drawn with CSS `content: attr(data-mark) / ""` so screen
+  readers skip it) in big poster letters, and the title in upper case. The open file is printed in orange with a
+  ring in the text colour, so it differs by fill and by edge, not by colour alone. The hook is the headline on a
+  black sheet with an orange side band. Sheets are square with heavy top edges instead of soft shadow cards; the
+  progress bar is orange on a black (dark: grey) track, 6.1:1 / 4.1:1.
+- **Floor.** 3px focus ring; 44px tap targets; no horizontal scroll at 320/375; nothing animates. In forced colours
+  the posters, hook and sheets get system-colour edges and the open poster an outline.
+
+The notes below describe the page structure and still apply; where they mention Geist or the shell colours, the
+identity above replaces them.
+
 ## Product surface
 
 A design study for sequencing a book campaign around one clear promise. Pick one of three synthetic
