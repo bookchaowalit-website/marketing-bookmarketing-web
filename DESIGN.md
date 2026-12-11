@@ -55,3 +55,14 @@ generic fallback.
 - Footer back to bookchaowalit.com; `/more-projects` redirects there; sitemap/robots on
   marketing.bookchaowalit.com.
 - Floor: text >= 12px, controls >= 44px, 3px focus ring, 4.5:1 text, 3:1 control edges, no horizontal scroll at 320px.
+
+## Round 2 (2026-12-11): the poster reads top-down; a billboard header and footer
+
+- **Hierarchy:** the campaign files are now a strip of small poster tabs (mark, title, state, next move) and the
+  open file is one big black poster under an orange band: the title at up to 92px, the audience, Log next move,
+  then the hook in orange under a rule. The headline is the first thing with weight; DOM order is unchanged.
+- **Header:** a wheat-pasted billboard: the brand and tagline on a pasted orange label (black on orange 6.1:1,
+  tilted 1.5°), the hub link as a white sticker (18.9:1), an orange torn edge under the black bar.
+- **Footer:** a black band opened by the same orange torn edge, the links in Anton at 22px, white on black
+  18.9:1, hover orange `#ff7a45` 6.9:1, focus ring `#ff7a45`.
+- Phones (<=420px) shrink the label and sticker so nothing scrolls sideways at 320px.

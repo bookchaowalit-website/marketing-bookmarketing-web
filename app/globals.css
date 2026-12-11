@@ -142,3 +142,57 @@ html, body { margin: 0; background: var(--as-bg); }
   .bm-overview button[aria-current="true"] { outline: 4px solid CanvasText; outline-offset: 2px; }
   .as-progress span { background: CanvasText; }
 }
+
+/*
+ * Round 2 (2026-12-11): the poster reads top-down. The campaign files shrink to a strip of small poster tabs
+ * (mark, title, state) and the open file becomes one big black poster: a huge title, the audience, the button,
+ * and the hook in orange under a rule, so the headline is the first thing that carries weight. Header and
+ * footer are a wheat-pasted billboard: the brand is a pasted orange label, the hub link a white sticker, and
+ * an orange torn edge closes the header and opens the black footer band.
+ * Contrast: white on black 18.9:1; orange #ff5a1f on black 6.1:1 (hook, footer hover #ff7a45 6.9:1);
+ * black on orange 6.1:1 (brand label); black on the white sticker 18.9:1; focus #ff7a45 on black 6.9:1.
+ */
+.as-top { min-height: 68px; border-bottom: 0; }
+.as-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 9px; background: conic-gradient(from 135deg at 50% 0, var(--bm-orange) 90deg, transparent 0) 0 0 / 14px 9px repeat-x; pointer-events: none; }
+.as-brand { flex-direction: column; align-items: flex-start; gap: 0; padding: 4px 12px 5px; background: var(--bm-orange); color: #111111; line-height: 1; transform: rotate(-1.5deg); }
+.as-brand small { color: #111111; font-family: var(--bm-poster-font); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.as-top nav a { padding: 0 14px; background: #ffffff; color: #111111; font-family: var(--bm-poster-font); font-size: 16px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; transform: rotate(1.5deg); }
+.as-top nav a:hover { background: #ffe1d3; }
+.as-body { padding-top: 36px; }
+
+.as-foot { position: relative; width: 100%; gap: 0 28px; margin: 48px 0 0; padding: 32px max(clamp(16px, 4vw, 32px), calc((100% - 1120px) / 2 + 32px)) 40px; border-top: 0; background: var(--bm-poster); }
+.as-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 9px; background: conic-gradient(from -45deg at 50% 100%, var(--bm-orange) 90deg, transparent 0) 0 0 / 14px 9px repeat-x; pointer-events: none; }
+.as-foot a { color: #ffffff; font-family: var(--bm-poster-font); font-size: 22px; letter-spacing: .05em; text-transform: uppercase; }
+.as-foot a:hover { color: #ff7a45; text-decoration: none; }
+.as-foot :focus-visible { outline-color: #ff7a45; }
+
+/* Campaign files: a strip of small poster tabs above the open poster. */
+.bm-overview ul { gap: 10px; }
+.bm-overview button { grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 12px; row-gap: 2px; min-height: 0; padding: 10px 14px 12px; border-top-width: 6px; font-size: 14px; }
+.bm-overview button::before { grid-row: 1 / span 3; align-self: center; min-width: 1.25em; margin: 0; font-size: 40px; }
+.bm-overview-top strong { font-size: 18px; }
+
+/* The open file is one big poster: title, audience and button, then the hook under a rule. */
+.as-head { align-items: flex-end; margin: 0; padding: 26px 28px 22px; border-top: 14px solid var(--bm-orange); background: var(--bm-poster); color: var(--bm-poster-fg); }
+.as-head h1 { color: var(--bm-poster-fg); font-size: clamp(44px, 7vw, 92px); line-height: .92; }
+.as-head p { margin-top: 10px; color: var(--bm-poster-muted); font-size: 17px; }
+.as-head :focus-visible { outline-color: #ff7a45; }
+.bm-hook { margin: 0 0 20px; padding: 20px 28px 28px; border-left: 0; border-top: 2px solid #3a3a3a; color: var(--bm-orange); font-size: clamp(26px, 3.2vw, 38px); }
+@media (max-width: 760px) {
+  .as-head { padding: 20px 18px 18px; border-top-width: 10px; }
+  .as-head .as-tools, .as-head .as-tools .as-button { width: 100%; }
+  .bm-hook { padding: 16px 18px 22px; }
+  .bm-overview button::before { font-size: 34px; }
+  .as-foot { gap: 0 20px; }
+  .as-foot a { font-size: 19px; }
+}
+@media (max-width: 420px) {
+  .as-top { gap: 8px; }
+  .as-brand { padding: 3px 8px 4px; font-size: 19px; }
+  .as-top nav a { padding: 0 8px; font-size: 13px; letter-spacing: .04em; }
+}
+@media (forced-colors: active) {
+  .as-top::after, .as-foot::before { display: none; }
+  .as-brand, .as-top nav a { transform: none; border: 1px solid CanvasText; }
+  .as-head { border: 2px solid CanvasText; }
+}
