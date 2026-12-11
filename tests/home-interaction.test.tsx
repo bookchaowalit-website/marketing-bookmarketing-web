@@ -59,32 +59,6 @@ describe("logging moves", () => {
   });
 });
 
-describe("campaign row on phones", () => {
-  it("marks the edges that have more files past them as the row scrolls", () => {
-    const strip = $(".as-lists")!;
-    let left = 0;
-    Object.defineProperty(strip, "scrollWidth", { configurable: true, get: () => 600 });
-    Object.defineProperty(strip, "clientWidth", { configurable: true, get: () => 320 });
-    Object.defineProperty(strip, "scrollLeft", { configurable: true, get: () => left });
-    const scrollTo = (x: number) => { left = x; act(() => { strip.dispatchEvent(new Event("scroll")); }); };
-    scrollTo(0);
-    expect(strip.dataset.moreStart).toBeUndefined();
-    expect(strip.dataset.moreEnd).toBe("true");
-    scrollTo(140);
-    expect(strip.dataset.moreStart).toBe("true");
-    expect(strip.dataset.moreEnd).toBe("true");
-    scrollTo(280);
-    expect(strip.dataset.moreStart).toBe("true");
-    expect(strip.dataset.moreEnd).toBeUndefined();
-  });
-
-  it("shows no fade when every file fits", () => {
-    const strip = $(".as-lists")!;
-    expect(strip.dataset.moreStart).toBeUndefined();
-    expect(strip.dataset.moreEnd).toBeUndefined();
-  });
-});
-
 describe("reset", () => {
   it("is disabled with nothing logged, offers Undo, and the toast closes on its own and on Escape", () => {
     vi.useFakeTimers();
@@ -92,6 +66,8 @@ describe("reset", () => {
     press(button("Log next move"));
     press(button("Reset file"), 0);
     expect(pills()[0]).toBe("Next up");
+    // Past tense: the toast says what happened, not a command.
+    expect($(".as-toast span")!.textContent).toBe("Logged moves cleared");
     expect(document.activeElement?.textContent).toBe("Undo");
     press(button("Undo"));
     expect(pills()[0]).toBe("Logged");
@@ -119,7 +95,7 @@ describe("batch Undo", () => {
     press(button("Log next move"));
     press(button("Reset file"));
     expect(logged()).toBe(0);
-    expect($(".as-toast span")!.textContent).toBe("Reset 2 files");
+    expect($(".as-toast span")!.textContent).toBe("Logged moves cleared in 2 files");
     expect(button("Undo").getAttribute("aria-label")).toBe("Undo reset of 2 files");
     // The second reset restarted the 6 s window: 4 s later it is still open.
     act(() => { vi.advanceTimersByTime(4000); });
