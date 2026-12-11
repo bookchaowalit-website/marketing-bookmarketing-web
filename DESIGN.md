@@ -14,8 +14,8 @@ tokens in light and dark (the cream/red theme, its 3.4–3.9:1 text and the hard
 via `next/font`, with Thai system fonts (Noto Sans Thai, Leelawadee UI, Thonburi) before the
 generic fallback.
 
-- Sidebar: the three campaign files with the number of moves logged; on phones a scrollable row of
-  pills replaces the old hidden nav; its edges fade where more files sit past them.
+- Sidebar: the three campaign files with the number of moves logged; on phones a row of
+  pills that wraps onto a second line, so no file is cut off at the edge.
 - Intro line above the title: one sentence on what the tool is for.
 - Head: campaign title and audience, Log next move (the one filled button). Reset file (with Undo)
   sits in the progress card, away from it.

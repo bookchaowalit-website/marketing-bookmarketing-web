@@ -23,27 +23,11 @@ export default function Home() {
   const resetRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLButtonElement>(null);
   const focusAfterClose = useRef(false);
-  // On phones the campaign files are a sideways-scrolling row: fade the edge that has more files past it.
-  const stripRef = useRef<HTMLUListElement>(null);
-  const [more, setMore] = useState({ start: false, end: false });
   const campaign = findCampaign(campaignId);
   const done = progress[campaign.id] ?? [];
   const total = campaign.channels.length;
   const next = firstOpen(progress, campaign);
 
-  useEffect(() => {
-    const strip = stripRef.current;
-    if (!strip) return;
-    const measure = () => {
-      const start = strip.scrollLeft > 1;
-      const end = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1;
-      setMore((current) => (current.start === start && current.end === end ? current : { start, end }));
-    };
-    measure();
-    strip.addEventListener("scroll", measure, { passive: true });
-    window.addEventListener("resize", measure);
-    return () => { strip.removeEventListener("scroll", measure); window.removeEventListener("resize", measure); };
-  }, [progress]);
   useEffect(() => { if (undo?.viaKeyboard) undoRef.current?.focus(); }, [undo]);
   // When the toast closes after Undo or Escape, focus goes to Reset file once it is enabled again (after Undo),
   // else to the Log next move button, else the first checkbox.
@@ -91,7 +75,7 @@ export default function Home() {
     const resets = [...(pendingRef.current?.resets ?? []), { campaignId: campaign.id, done }];
     setUndo({ resets, viaKeyboard });
     setProgress((current) => resetProgress(current, campaign.id));
-    setAnnouncement(resets.length === 1 ? `Reset ${campaign.title}. Undo is available for a few seconds.` : `Reset ${files(resets.length)}. Undo is available for a few seconds.`);
+    setAnnouncement(resets.length === 1 ? `Cleared the logged moves in ${campaign.title}. Undo is available for a few seconds.` : `Cleared the logged moves in ${files(resets.length)}. Undo is available for a few seconds.`);
   }
 
   function closeToast() {
@@ -120,7 +104,7 @@ export default function Home() {
       <div className="as-body">
         <aside className="as-side" aria-label="Campaign files">
           <h2>Campaigns · moves logged</h2>
-          <ul ref={stripRef} className="as-lists" data-more-start={more.start ? "true" : undefined} data-more-end={more.end ? "true" : undefined}>
+          <ul className="as-lists">
             {CAMPAIGNS.map((item) => (
               <ListButton key={item.id} label={item.title} count={(progress[item.id] ?? []).length} current={item.id === campaign.id} onSelect={() => setCampaignId(item.id)} />
             ))}
@@ -190,7 +174,7 @@ export default function Home() {
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setToastFocused(false); }}
           onKeyDown={(event) => { if (event.key === "Escape") closeToast(); }}
         >
-          <span>{undo.resets.length === 1 ? "Reset the logged moves" : `Reset ${files(undo.resets.length)}`}</span>
+          <span>{undo.resets.length === 1 ? "Logged moves cleared" : `Logged moves cleared in ${files(undo.resets.length)}`}</span>
           <button ref={undoRef} type="button" className="as-plain" onClick={restore} aria-label={undo.resets.length === 1 ? undefined : `Undo reset of ${files(undo.resets.length)}`}>Undo</button>
         </div>
       ) : null}

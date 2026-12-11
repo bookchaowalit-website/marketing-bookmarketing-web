@@ -23,11 +23,9 @@ html, body { margin: 0; background: var(--as-bg); }
 /* Reset file sits in the progress card, away from the one filled button. */
 .as-progress-card .as-plain { justify-self: end; }
 .as-progress-card .as-plain:disabled { opacity: .4; cursor: not-allowed; }
-/* Phones: the campaign row scrolls sideways; fade the edge that has more files past it (set from page.tsx). */
+/* Phones: the three campaign files wrap onto a second row instead of scrolling sideways, so none is cut off. */
 @media (max-width: 760px) {
-  .as-lists { --bm-fade-start: #000; --bm-fade-end: #000; -webkit-mask-image: linear-gradient(to right, var(--bm-fade-start), #000 40px, #000 calc(100% - 40px), var(--bm-fade-end)); mask-image: linear-gradient(to right, var(--bm-fade-start), #000 40px, #000 calc(100% - 40px), var(--bm-fade-end)); }
-  .as-lists[data-more-start="true"] { --bm-fade-start: transparent; }
-  .as-lists[data-more-end="true"] { --bm-fade-end: transparent; }
+  .as-lists { flex-wrap: wrap; overflow-x: visible; }
 }
 
 /* App-local override of the shell check (app-shell.css stays byte-identical): the channel checkbox is
