@@ -1,8 +1,11 @@
 @import "tailwindcss";
 @import "./app-shell.css";
 
-/* Thai system fonts after Geist (which has no Thai glyphs), before the generic fallback. */
-:root { --as-font: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Leelawadee UI", Thonburi, sans-serif; }
+/* Thai system fonts after Barlow and Anton (which have no Thai glyphs), before the generic fallback. */
+:root {
+  --as-font: var(--font-bm-body), "Segoe UI", "Noto Sans Thai", "Leelawadee UI", Thonburi, sans-serif;
+  --bm-poster-font: var(--font-bm-poster), Impact, "Arial Narrow", "Noto Sans Thai", "Leelawadee UI", Thonburi, sans-serif;
+}
 
 html, body { margin: 0; background: var(--as-bg); }
 
@@ -47,4 +50,158 @@ html, body { margin: 0; background: var(--as-bg); }
 /* Phones: the overview cards already list every file, so the sidebar chip row would repeat them. */
 @media (max-width: 760px) {
   .as-side { display: none; }
+}
+
+/*
+ * BookMarketing identity (2026-12-11): the campaign poster. Black and hot orange, Anton (a condensed poster face)
+ * for the brand, titles and posters over Barlow for reading, and each campaign file as a poster on a grey wall.
+ * Only shell tokens are re-set; app-shell.css stays byte-identical. Contrast (WCAG):
+ * Light: --as-fg 15.4:1 on the wall / 18.9:1 on white; --as-muted 7.2:1 / 8.9:1 (6.6:1 on --as-selected);
+ * --as-accent 4.9:1 / 6.0:1; --as-field-line 4.4:1 / 4.5:1. Dark: --as-fg 17.9:1 / 16.1:1; --as-muted 9.6:1 /
+ * 8.7:1 (7.0:1 on --as-selected); --as-accent 7.6:1 / 6.9:1; --as-field-line 5.1:1.
+ * Posters (both themes): white 18.9:1 and grey 11.4:1 on black; orange 6.1:1 on black; black text 6.1:1 on the
+ * orange button and the open poster. Orange is never text on the light wall (2.6:1): the button gets a black edge.
+ */
+:root {
+  --as-bg: #e8e8e8; --as-surface: #ffffff; --as-fg: #111111; --as-muted: #4a4a4a; --as-line: #cfcfcf; --as-field-line: #6b6b6b;
+  --as-hover: rgb(0 0 0 / 5%); --as-selected: #dedede; --as-accent: #b33a0b; --as-button: #ff5a1f; --as-button-hover: #ff7a45; --as-focus: #111111;
+  --as-grey: #3d3d3d; --as-grey-bg: #e6e6e6;
+  --as-shadow: none;
+  --bm-orange: #ff5a1f; --bm-poster: #111111; --bm-poster-fg: #ffffff; --bm-poster-muted: #c9c9c9; --bm-track: #111111;
+  --bm-dots: rgb(0 0 0 / 7%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --as-bg: #0b0b0b; --as-surface: #181818; --as-fg: #f4f4f4; --as-muted: #b5b5b5; --as-line: #2e2e2e; --as-field-line: #8a8a8a;
+    --as-hover: rgb(255 255 255 / 6%); --as-selected: #2a2a2a; --as-accent: #ff7a45; --as-focus: #ff7a45;
+    --as-grey: #d6d6d6; --as-grey-bg: #2a2a2a;
+    --bm-poster: #000000; --bm-poster-fg: #f4f4f4; --bm-track: #333333;
+    --bm-dots: rgb(255 255 255 / 5%);
+  }
+}
+/* The wall: a faint halftone dot screen behind everything. */
+.as { background-image: radial-gradient(var(--bm-dots) 1px, transparent 1.3px); background-size: 14px 14px; }
+
+/* Top bar: a black poster header in both themes, orange rule underneath. */
+.as-top { background: var(--bm-poster); color: var(--bm-poster-fg); border-bottom: 4px solid var(--bm-orange); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.as-brand { font-family: var(--bm-poster-font); font-size: 24px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
+.as-brand small { color: var(--bm-poster-muted); font-family: var(--as-font); font-size: 14px; letter-spacing: 0; text-transform: none; }
+.as-top nav a { border-radius: 0; color: #ff7a45; font-weight: 600; }
+.as-top nav a:hover { background: rgb(255 255 255 / 8%); }
+.as-top :focus-visible { outline-color: #ff7a45; }
+
+/* Titles: condensed, upper case, poster weight. Anton has one weight, so no faux bold. */
+.as-head h1 { font-family: var(--bm-poster-font); font-size: clamp(40px, 6vw, 64px); font-weight: 400; letter-spacing: .01em; line-height: .98; text-transform: uppercase; }
+.as-head p { font-size: 16px; }
+.bm-intro { color: var(--as-fg); font-size: 17px; }
+.bm-overview h2, .as-side h2 { color: var(--as-fg); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.as-lists button { border-radius: 0; }
+.as-lists button[aria-current="true"] { box-shadow: inset 4px 0 0 var(--bm-orange); }
+
+/* One filled button: orange with black text and a black edge, square like a pasted label. */
+.as-button { border: 2px solid #111111; border-radius: 0; color: #111111; font-family: var(--bm-poster-font); font-size: 18px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
+.as-plain { border-radius: 0; }
+.as-pill { border-radius: 2px; letter-spacing: .02em; }
+
+/* Signature: each campaign file is a poster. Black sheet, an orange top band, the file's mark in big poster
+   letters (drawn from data-mark, silent to screen readers) and the title in upper case. The open file is
+   printed in orange with a ring in the text colour, so it differs by fill and by edge. */
+.bm-overview ul { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.bm-overview button { position: relative; align-content: start; gap: 6px; min-height: 180px; padding: 14px 16px 16px; border: 0; border-top: 10px solid var(--bm-orange); border-radius: 0; background: var(--bm-poster); color: var(--bm-poster-muted); font-size: 15px; }
+.bm-overview button::before { content: attr(data-mark); content: attr(data-mark) / ""; display: block; margin-bottom: 2px; color: var(--bm-orange); font-family: var(--bm-poster-font); font-size: 56px; line-height: .9; letter-spacing: .02em; }
+.bm-overview button:hover { background: #262626; }
+.bm-overview-top strong { color: var(--bm-poster-fg); font-family: var(--bm-poster-font); font-size: 24px; font-weight: 400; letter-spacing: .02em; line-height: 1.05; text-transform: uppercase; }
+.bm-overview button[aria-current="true"] { border-color: #111111; background: var(--bm-orange); color: #111111; box-shadow: 0 0 0 3px var(--as-fg); }
+.bm-overview button[aria-current="true"]::before, .bm-overview button[aria-current="true"] .bm-overview-top strong { color: #111111; }
+.bm-overview button[aria-current="true"]:hover { background: #ff7a45; }
+
+/* The hook is the campaign's headline: poster type on a black sheet with an orange side band. */
+.bm-hook { padding: 20px 24px; border-left: 10px solid var(--bm-orange); border-radius: 0; background: var(--bm-poster); color: var(--bm-poster-fg); font-family: var(--bm-poster-font); font-size: clamp(26px, 3.4vw, 38px); font-weight: 400; letter-spacing: .01em; line-height: 1.1; }
+.bm-hook small { margin-top: 8px; color: var(--bm-poster-muted); font-family: var(--as-font); font-size: 15px; letter-spacing: 0; }
+
+/* Progress, moves and the working rule: flat sheets with a heavy top edge, no floating shadow. */
+.as-progress-card { border: 0; border-top: 4px solid var(--as-fg); border-radius: 0; }
+.as-progress-text strong { font-family: var(--bm-poster-font); font-size: 40px; font-weight: 400; letter-spacing: .02em; }
+.as-progress { height: 10px; border-radius: 0; background: var(--bm-track); }
+.as-progress span { border-radius: 0; background: var(--bm-orange); }
+.as-list { border: 2px solid var(--as-fg); border-radius: 0; }
+.as-row + .as-row { border-top: 2px solid var(--as-line); }
+.as-row h3 { font-size: 18px; font-weight: 700; }
+.bm-step { color: var(--as-accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+/* The check fills orange with a black tick (6.1:1), not the shell's white one (3.0:1). */
+.as-check input:checked + span { border-color: var(--as-fg); background: var(--bm-orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.bm-rule { border: 0; border-top: 4px solid var(--bm-orange); border-radius: 0; }
+.bm-rule h2 { font-family: var(--bm-poster-font); font-size: 24px; font-weight: 400; letter-spacing: .03em; text-transform: uppercase; }
+.as-foot { border-top: 2px solid var(--as-fg); }
+/* The Undo toast is dark in both themes: its focus ring takes the toast's own light blue (9.8:1 on #1d1d1f),
+   not the light theme's black --as-focus. */
+.as-toast :focus-visible { outline-color: #64d2ff; }
+@media (max-width: 760px) {
+  .bm-overview button { min-height: 0; }
+  .bm-overview button::before { font-size: 44px; }
+}
+@media (forced-colors: active) {
+  .bm-overview button, .bm-hook, .as-progress-card, .bm-rule { border: 2px solid CanvasText; }
+  /* The open file is marked by a thicker border, not an outline, so the keyboard focus outline still shows on it. */
+  .bm-overview button[aria-current="true"] { border-width: 6px; }
+  .as-progress span { background: CanvasText; }
+  /* The browser drops the orange fill but keeps the black tick, which vanishes on a dark Canvas: draw the
+     checked state from system colours instead (a filled dot inside the ring). */
+  .as-check input:checked + span { forced-color-adjust: none; border-color: CanvasText; background: Highlight; box-shadow: inset 0 0 0 3px Canvas; }
+}
+
+/*
+ * Round 2 (2026-12-11): the poster reads top-down. The campaign files shrink to a strip of small poster tabs
+ * (mark, title, state) and the open file becomes one big black poster: a huge title, the audience, the button,
+ * and the hook in orange under a rule, so the headline is the first thing that carries weight. Header and
+ * footer are a wheat-pasted billboard: the brand is a pasted orange label, the hub link a white sticker, and
+ * an orange torn edge closes the header and opens the black footer band.
+ * Contrast: white on black 18.9:1; orange #ff5a1f on black 6.1:1 (hook, footer hover #ff7a45 6.9:1);
+ * black on orange 6.1:1 (brand label); black on the white sticker 18.9:1; focus #ff7a45 on black 6.9:1.
+ */
+.as-top { min-height: 68px; border-bottom: 0; }
+/* The bar is 68px plus its 9px torn edge: skip-link targets and focused controls stop below both. */
+html { scroll-padding-top: 84px; }
+.as-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 9px; background: conic-gradient(from 135deg at 50% 0, var(--bm-orange) 90deg, transparent 0) 0 0 / 14px 9px repeat-x; pointer-events: none; }
+.as-brand { flex-direction: column; align-items: flex-start; gap: 0; padding: 4px 12px 5px; background: var(--bm-orange); color: #111111; line-height: 1; transform: rotate(-1.5deg); }
+.as-brand small { color: #111111; font-family: var(--bm-poster-font); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.as-top nav a { padding: 0 14px; background: #ffffff; color: #111111; font-family: var(--bm-poster-font); font-size: 16px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; transform: rotate(1.5deg); }
+.as-top nav a:hover { background: #ffe1d3; }
+.as-body { padding-top: 36px; }
+
+.as-foot { position: relative; width: 100%; gap: 0 28px; margin: 48px 0 0; padding: 32px max(clamp(16px, 4vw, 32px), calc((100% - 1120px) / 2 + 32px)) 40px; border-top: 0; background: var(--bm-poster); }
+.as-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 9px; background: conic-gradient(from -45deg at 50% 100%, var(--bm-orange) 90deg, transparent 0) 0 0 / 14px 9px repeat-x; pointer-events: none; }
+.as-foot a { color: #ffffff; font-family: var(--bm-poster-font); font-size: 22px; letter-spacing: .05em; text-transform: uppercase; }
+.as-foot a:hover { color: #ff7a45; text-decoration: none; }
+.as-foot :focus-visible { outline-color: #ff7a45; }
+
+/* Campaign files: a strip of small poster tabs above the open poster. */
+.bm-overview ul { gap: 10px; }
+.bm-overview button { grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 12px; row-gap: 2px; min-height: 0; padding: 10px 14px 12px; border-top-width: 6px; font-size: 14px; }
+.bm-overview button::before { grid-row: 1 / span 3; align-self: center; min-width: 1.25em; margin: 0; font-size: 40px; }
+.bm-overview-top strong { font-size: 18px; }
+
+/* The open file is one big poster: title, audience and button, then the hook under a rule. */
+.as-head { align-items: flex-end; margin: 0; padding: 26px 28px 22px; border-top: 14px solid var(--bm-orange); background: var(--bm-poster); color: var(--bm-poster-fg); }
+.as-head h1 { color: var(--bm-poster-fg); font-size: clamp(44px, 7vw, 92px); line-height: .92; }
+.as-head p { margin-top: 10px; color: var(--bm-poster-muted); font-size: 17px; }
+.as-head :focus-visible { outline-color: #ff7a45; }
+.bm-hook { margin: 0 0 20px; padding: 20px 28px 28px; border-left: 0; border-top: 2px solid #3a3a3a; color: var(--bm-orange); font-size: clamp(26px, 3.2vw, 38px); }
+@media (max-width: 760px) {
+  .as-head { padding: 20px 18px 18px; border-top-width: 10px; }
+  .as-head .as-tools, .as-head .as-tools .as-button { width: 100%; }
+  .bm-hook { padding: 16px 18px 22px; }
+  .bm-overview button::before { font-size: 34px; }
+  .as-foot { gap: 0 20px; }
+  .as-foot a { font-size: 19px; }
+}
+@media (max-width: 420px) {
+  .as-top { gap: 8px; }
+  .as-brand { padding: 3px 8px 4px; font-size: 19px; }
+  .as-top nav a { padding: 0 8px; font-size: 13px; letter-spacing: .04em; }
+}
+@media (forced-colors: active) {
+  .as-top::after, .as-foot::before { display: none; }
+  .as-brand, .as-top nav a { transform: none; border: 1px solid CanvasText; }
+  .as-head { border: 2px solid CanvasText; }
 }
