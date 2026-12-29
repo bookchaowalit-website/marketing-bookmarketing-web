@@ -4,7 +4,14 @@ import { test as base, expect, type Page } from "@playwright/test";
  * Collects what a visitor would feel as broken; `check` fails the test on any of it.
  * With `failing`, a test makes requests fail on purpose: only those are excused, never an uncaught error.
  */
-export async function watch(page: Page, baseURL: string, failing: () => boolean = () => false) {
+export async function watch(
+  page: Page,
+  baseURL: string,
+  failing: () => boolean = () => false,
+  missing = "",
+) {
+  // The one address a test opens because it does not exist: its own 404 is right, anything else that fails is not.
+  const isMissing = (url: string) => missing !== "" && url === new URL(missing, baseURL).href;
   const problems: string[] = [];
   // Statistics scripts exist only on Vercel.
   await page.route(/\/_vercel\//, (route) =>
@@ -13,7 +20,8 @@ export async function watch(page: Page, baseURL: string, failing: () => boolean 
   page.on("pageerror", (error) => problems.push(`uncaught: ${error.message}`));
   page.on("console", (message) => {
     if (message.type() !== "error") return;
-    if (failing() && message.text().startsWith("Failed to load resource")) return;
+    if (message.text().startsWith("Failed to load resource"))
+      if (failing() || isMissing(message.location().url)) return;
     problems.push(`console: ${message.text()}`);
   });
   // A request that never got an answer. ERR_ABORTED is the browser dropping one itself, e.g. on leaving the page.
@@ -23,6 +31,7 @@ export async function watch(page: Page, baseURL: string, failing: () => boolean 
       problems.push(`${why} ${request.url()}`);
   });
   page.on("response", (response) => {
+    if (response.status() === 404 && isMissing(response.url())) return;
     if (!failing() && response.status() >= 400 && response.url().startsWith(baseURL))
       problems.push(`${response.status()} ${response.url()}`);
   });
@@ -50,12 +59,13 @@ export async function ready(page: Page) {
 }
 
 // Every test also fails on an uncaught error, a console error, a failed request to this app, or sideways scrolling.
-// `test.use({ outage: true })` is for tests that make requests fail on purpose.
-export const test = base.extend<{ outage: boolean; clean: void }>({
+// `test.use({ outage: true })` is for tests that make requests fail on purpose, `missing` for the 404 page's address.
+export const test = base.extend<{ outage: boolean; missing: string; clean: void }>({
   outage: [false, { option: true }],
+  missing: ["", { option: true }],
   clean: [
-    async ({ page, baseURL, outage }, use) => {
-      const check = await watch(page, baseURL!, () => outage);
+    async ({ page, baseURL, outage, missing }, use) => {
+      const check = await watch(page, baseURL!, () => outage, missing);
       await use();
       await check();
     },

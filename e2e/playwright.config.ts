@@ -10,15 +10,15 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: "list",
-  use: { baseURL: `http://localhost:${port}`, contextOptions: { reducedMotion: "reduce" } },
+  use: { baseURL: `http://127.0.0.1:${port}`, contextOptions: { reducedMotion: "reduce" } },
   projects: [
     { name: "phone", use: { ...devices["Pixel 7"] } },
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
-    command: `npm run build && npm run start -- -p ${port}`,
+    command: `npm run build && npm run start -- -H 127.0.0.1 -p ${port}`,
     cwd: "..",
-    url: `http://localhost:${port}`,
+    url: `http://127.0.0.1:${port}`,
     timeout: 240_000,
     reuseExistingServer: false,
     env: { NEXT_TELEMETRY_DISABLED: "1" },

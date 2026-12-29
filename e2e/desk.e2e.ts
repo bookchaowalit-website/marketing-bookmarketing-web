@@ -154,7 +154,7 @@ test("nothing is saved: a reload starts clean", async ({ page }) => {
   await page.reload();
   await settled(page);
   await expect(card(page)).toContainText("0 of 3");
-  await expect(overview(page)).toContainText("Not started");
+  await expect(overview(page).getByRole("button", { name: FIELD })).toContainText("Not started");
 });
 
 test("security headers, and a real 404 page", async ({ request }) => {
@@ -171,9 +171,8 @@ test("security headers, and a real 404 page", async ({ request }) => {
   expect(await missing.text()).toContain("<h1");
 });
 
-// No `clean` check on the address itself: a 404 page answers 404, which that check counts as a problem.
 test.describe("the 404 page in the browser", () => {
-  test.use({ outage: true });
+  test.use({ missing: "/no-such-page" });
   test("it renders without errors or sideways scrolling", async ({ page }) => {
     const answer = await page.goto("/no-such-page");
     expect(answer?.status()).toBe(404);
