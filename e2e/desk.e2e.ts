@@ -115,7 +115,9 @@ test("Reset file and Undo: one reset, two resets in one batch, and the toast tim
   // After six seconds the toast goes and the reset can no longer be undone.
   await page.getByRole("button", { name: "Reset file" }).click();
   await expect(toast(page)).toBeVisible();
-  await page.clock.runFor(7000);
+  await page.clock.runFor(5500);
+  await expect(toast(page)).toBeVisible();
+  await page.clock.runFor(1500);
   await expect(toast(page)).toHaveCount(0);
   await expect(card(page)).toContainText("0 of 3");
   await settled(page);
@@ -167,4 +169,14 @@ test("security headers, and a real 404 page", async ({ request }) => {
   const missing = await request.get("/no-such-page");
   expect(missing.status()).toBe(404);
   expect(await missing.text()).toContain("<h1");
+});
+
+// No `clean` check on the address itself: a 404 page answers 404, which that check counts as a problem.
+test.describe("the 404 page in the browser", () => {
+  test.use({ outage: true });
+  test("it renders without errors or sideways scrolling", async ({ page }) => {
+    const answer = await page.goto("/no-such-page");
+    expect(answer?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
 });
