@@ -129,7 +129,7 @@ export default function Home() {
                 const state = fileState(item);
                 return (
                   <li key={item.id}>
-                    <button type="button" aria-current={item.id === campaign.id ? "true" : undefined} onClick={() => setCampaignId(item.id)}>
+                    <button type="button" data-mark={item.mark} aria-current={item.id === campaign.id ? "true" : undefined} onClick={() => setCampaignId(item.id)}>
                       <span className="bm-overview-top"><strong>{item.title}</strong><Pill tone={state.tone}>{state.label}</Pill></span>
                       <span>{state.logged} of {item.channels.length} moves logged</span>
                       <span>{state.nextName ? <>Next: {state.nextName}</> : "Every move logged"}</span>
