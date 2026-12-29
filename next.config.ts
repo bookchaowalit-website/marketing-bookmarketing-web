@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
     }];
   },
   reactStrictMode: true,
+  // The browser tests build into their own folder (no error reports there), so the build `npm run start` serves stays.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // The old portfolio link page now lives on the main site.
   async redirects() {
     return [{ source: "/more-projects", destination: "https://bookchaowalit.com/", permanent: true }];
