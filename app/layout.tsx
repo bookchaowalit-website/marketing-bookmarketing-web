@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import { Anton, Barlow } from "next/font/google";
+import { bodySans, poster, preloadFonts } from "./fonts";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
-
-// The font variables sit on <html>: the App shell tokens live on :root and read them from there.
-// Barlow carries the reading text; Anton, a condensed poster face, sets the brand, titles and the campaign posters.
-const bodySans = Barlow({ variable: "--font-bm-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const poster = Anton({ variable: "--font-bm-poster", subsets: ["latin"], weight: "400" });
 
 const description = "A design study for sequencing a book campaign around one clear promise: pick a campaign file and log each channel move. Synthetic data.";
 
@@ -26,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  preloadFonts(bodySans, poster);
   return (
     <html lang="en" className={`${bodySans.variable} ${poster.variable}`}>
       <body>{children}</body>

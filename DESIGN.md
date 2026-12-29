@@ -5,7 +5,7 @@
 **One line:** each campaign file is a poster pasted on a grey wall: black and hot orange, condensed poster
 type, the hook set as the campaign's headline.
 
-- **Fonts** (`next/font`, variables on `<html>`): Anton (one weight, no faux bold) for the brand, the campaign
+- **Fonts** (`app/fonts.ts`, variables on `<html>`): Anton (one weight, no faux bold) for the brand, the campaign
   title, the posters, the hook, the move count and the working-rule title; Barlow 400–700 for everything you
   read. Thai system fonts (Noto Sans Thai, Leelawadee UI, Thonburi) stay in both stacks before the generic
   fallback. No Geist.
@@ -41,7 +41,7 @@ The site uses the shared **App shell** (`app/app-shell.css`, `components/app-she
 `APP-SHELL.md`), copied byte-identical from productivity-ideas-web. Colours are the shell's `--as-*`
 tokens in light and dark (the cream/red theme, its 3.4–3.9:1 text and the hard-coded #e2dbcb,
 #e7e0d3 and #47815b are gone); `.bm-*` additions in `app/globals.css` reuse them. Typography is Geist
-via `next/font`, with Thai system fonts (Noto Sans Thai, Leelawadee UI, Thonburi) before the
+via `app/fonts.ts`, with Thai system fonts (Noto Sans Thai, Leelawadee UI, Thonburi) before the
 generic fallback.
 
 - Sidebar: the three campaign files with the number of moves logged; on phones a row of
