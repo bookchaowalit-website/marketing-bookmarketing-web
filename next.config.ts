@@ -6,6 +6,9 @@ const FONT_CACHE = {
   headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
 };
 
+// Only the browser tests' folder can be asked for: Next empties its output folder before a build.
+const E2E_BUILD = process.env.NEXT_DIST_DIR === ".next/e2e";
+
 const nextConfig: NextConfig = {
   async headers() {
     return [FONT_CACHE, {
@@ -19,6 +22,10 @@ const nextConfig: NextConfig = {
     }];
   },
   reactStrictMode: true,
+  // The browser tests build into their own folder (no error reports there), so the build `npm run start` serves stays.
+  distDir: E2E_BUILD ? ".next/e2e" : ".next",
+  // Its own type list too, so neither build checks types the other one left behind.
+  typescript: { tsconfigPath: E2E_BUILD ? "tsconfig.e2e.json" : "tsconfig.json" },
   // The old portfolio link page now lives on the main site.
   async redirects() {
     return [{ source: "/more-projects", destination: "https://bookchaowalit.com/", permanent: true }];
