@@ -196,7 +196,10 @@ html { scroll-padding-top: 84px; }
   .as-foot a { font-size: 19px; }
 }
 @media (max-width: 420px) {
-  .as-top { gap: 8px; }
+  /* Wraps when the poster font is missing: the wider fallback letters do not fit on one line at 320px. */
+  .as-top { flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+  /* Two rows are 94px plus the torn edge. */
+  html { scroll-padding-top: 112px; }
   .as-brand { padding: 3px 8px 4px; font-size: 19px; }
   .as-top nav a { padding: 0 8px; font-size: 13px; letter-spacing: .04em; }
 }
