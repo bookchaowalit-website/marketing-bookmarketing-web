@@ -113,12 +113,15 @@ test("Reset file and Undo: one reset, two resets in one batch, and the toast tim
   await expect(card(page)).toContainText("2 of 3");
 
   // After six seconds the toast goes and the reset can no longer be undone.
+  // The clock stands still between the steps, so a toast that stays longer fails here.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await page.getByRole("button", { name: "Reset file" }).click();
   await expect(toast(page)).toBeVisible();
   await page.clock.runFor(5500);
   await expect(toast(page)).toBeVisible();
-  await page.clock.runFor(1500);
+  await page.clock.runFor(1000);
   await expect(toast(page)).toHaveCount(0);
+  await page.clock.resume();
   await expect(card(page)).toContainText("0 of 3");
   await settled(page);
 });

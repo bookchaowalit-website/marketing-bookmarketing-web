@@ -8,13 +8,15 @@ const cli = join(dirname(createRequire(import.meta.url).resolve("@playwright/tes
 let running;
 let stopped = false;
 // Stopping this script stops Playwright too, and never counts as passed. It still tidies up below.
+// Playwright runs in a process group of its own, so a signal to our whole group reaches it only through here.
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, () => {
   stopped = true;
   running?.kill("SIGINT"); // the one signal on which Playwright also stops the site it started
 });
 function playwright(...args) {
+  if (stopped) return Promise.resolve(1);
   // Other projects on the machine keep their browsers in the shared cache.
-  running = spawn(process.execPath, [cli, ...args], { stdio: "inherit", env: { ...process.env, PLAYWRIGHT_SKIP_BROWSER_GC: "1" } });
+  running = spawn(process.execPath, [cli, ...args], { stdio: "inherit", detached: true, env: { ...process.env, PLAYWRIGHT_SKIP_BROWSER_GC: "1" } });
   return new Promise((resolve) => {
     running.on("error", () => resolve(1));
     running.on("exit", (code) => resolve(stopped ? 1 : (code ?? 1)));
