@@ -22,9 +22,10 @@ function playwright(...args) {
 }
 const installed = await playwright("install", "--only-shell", "chromium");
 if (installed !== 0) process.exit(installed);
-// The build for these tests goes to .next/e2e, and Next points the tracked next-env.d.ts at it. Only those paths are
-// turned back, so an edit made during the run stays.
+// The build for these tests goes to .next/e2e, and Next points its two import lines in the tracked next-env.d.ts at it.
+// Only those two lines are turned back, so an edit made during the run stays.
 const status = await playwright("test", "--config", "e2e/playwright.config.ts", ...process.argv.slice(2));
 const types = readFileSync("next-env.d.ts", "utf8");
-if (types.includes(".next/e2e/")) writeFileSync("next-env.d.ts", types.replaceAll(".next/e2e/", ".next/"));
+const back = types.replace(/^import "\.\/\.next\/e2e\/types\/(routes|root-params)\.d\.ts";$/gm, 'import "./.next/types/$1.d.ts";');
+if (back !== types) writeFileSync("next-env.d.ts", back);
 process.exit(status);
