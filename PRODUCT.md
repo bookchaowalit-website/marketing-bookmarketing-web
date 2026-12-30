@@ -16,7 +16,7 @@ A portfolio visitor who wants to see how one book idea can be sequenced into a f
 1. Pick a campaign file; its title, audience and hook show.
 2. Step through its three channels: each has an editorial task and a handoff proof. Log next move marks the first open move as done, and a checkbox on each move does the same or takes it back; Reset file clears that campaign, with a few seconds to undo.
 3. Logged moves last for the visit only (React state).
-4. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
+4. Front-end and server errors go to Sentry (no tracing; user and request fields are removed, free text is not searched) when `NEXT_PUBLIC_SENTRY_DSN` is set.
 
 ## What does not work (and must not be claimed)
 

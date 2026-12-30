@@ -43,7 +43,7 @@ Tests in `e2e/` run in a browser; `npm test` starts them through `tests/browser-
 ### AC-05 Reset with Undo
 
 - **Given / when:** The visitor presses "Reset file", once or for several files in a row.
-- **Then:** The logged moves of that file are cleared. For about 6 seconds after the latest reset one Undo brings back everything that was cleared, then the message closes; it stays while it has keyboard focus. Escape closes it while focus is inside it.
+- **Then:** The logged moves of that file are cleared. For about 6 seconds after the latest reset one Undo brings back everything that was cleared, then the message closes; it stays while it has keyboard focus and starts a new 6 seconds when focus leaves. Escape closes it while focus is inside it.
 - **Checked by:**
   - `tests/home-interaction.test.tsx`: "is disabled with nothing logged, offers Undo, and the toast closes on its own and on Escape"
   - `tests/home-interaction.test.tsx`: "consecutive resets restore together with one Undo"
@@ -92,7 +92,7 @@ Tests in `e2e/` run in a browser; `npm test` starts them through `tests/browser-
 ### AC-11 Query strings are cut from error reports
 
 - **Given / when:** An error carries an address with a `?` or `#` part.
-- **Then:** Addresses in the message and in stack file names lose their query. A word in free text that is only `?word` or `#word`, with no `=`, stays. A server error keeps the request method and route. Of the contexts only those about the platform (system, runtime, browser, device, app) are kept, unchanged.
+- **Then:** Addresses in the message and in stack file names lose their query. A word in free text that is only `?word` or `#word`, with no `=`, stays. An error in a server request keeps the request method and route. Of the contexts only those about the platform (system, runtime, browser, device, app) are kept, unchanged.
 - **Checked by:**
   - `tests/sentry.test.ts`: "drops the request path that captureRequestError adds and strips query strings"
   - `tests/sentry.test.ts`: "strips query strings from URLs in the exception message, frames and debug images"
