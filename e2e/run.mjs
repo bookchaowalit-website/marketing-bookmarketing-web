@@ -12,8 +12,10 @@ function playwright(...args) {
 }
 const installed = playwright("install", "--only-shell", "chromium");
 if (installed !== 0) process.exit(installed);
-// A build into another folder makes Next point these two tracked files at it: put them back afterwards.
-const kept = ["next-env.d.ts", "tsconfig.json"].map((file) => [file, readFileSync(file)]);
+// The build for these tests goes to .next/e2e, and Next points the tracked next-env.d.ts at it. Only those paths are
+// turned back, so an edit made during the run stays. Ctrl+C ends Playwright first, then this still runs.
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, () => {});
 const status = playwright("test", "--config", "e2e/playwright.config.ts", ...process.argv.slice(2));
-for (const [file, content] of kept) writeFileSync(file, content);
+const types = readFileSync("next-env.d.ts", "utf8");
+if (types.includes(".next/e2e/")) writeFileSync("next-env.d.ts", types.replaceAll(".next/e2e/", ".next/"));
 process.exit(status);

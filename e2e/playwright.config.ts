@@ -23,6 +23,6 @@ export default defineConfig({
     timeout: 240_000,
     reuseExistingServer: false,
     // No error-report address, so a failing test reports nothing to the live project.
-    env: { NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_SENTRY_DSN: "", NEXT_DIST_DIR: ".next-e2e" },
+    env: { NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_SENTRY_DSN: "", NEXT_DIST_DIR: ".next/e2e" },
   },
 });
