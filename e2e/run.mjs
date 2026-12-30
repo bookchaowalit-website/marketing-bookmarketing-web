@@ -10,7 +10,7 @@ let stopped = false;
 // Stopping this script stops Playwright too, and never counts as passed. It still tidies up below.
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, () => {
   stopped = true;
-  running?.kill(signal);
+  running?.kill("SIGINT"); // the one signal on which Playwright also stops the site it started
 });
 function playwright(...args) {
   // Other projects on the machine keep their browsers in the shared cache.
